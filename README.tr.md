@@ -10,6 +10,7 @@ Yeni bir yapay zekâ modeli çıkınca ona aynı tür işleri verip çıkanı bu
 - **[vu4ll-liman](claude-opus-5.6/vu4ll-liman):** [Vu4ll](https://github.com/Vu4ll) için konsept. Limandaki vinç, Project Manager'daki dosya kilidi gibi çalışıyor.
 - **[thejasp-kuzgun](claude-opus-5.6/thejasp-kuzgun):** [Thejasp](https://github.com/brhnshn) için konsept. Her ev bir sunucu, kuzgun da nöbetçi.
 - **[imlec-oyunu](claude-opus-5.6/imlec-oyunu):** Altı bölümlük bulmaca platform oyunu. Zemin koddan yapılmış, tek karakteri değiştirince fizik değişiyor.
+- **[peribacasi](claude-opus-5.6/peribacasi):** Kapadokya'da birinci şahıs dağ bisikleti, Three.js ile. Boşlukları atla, boncukları topla, takla at.
 
 ## Çalıştırma
 
