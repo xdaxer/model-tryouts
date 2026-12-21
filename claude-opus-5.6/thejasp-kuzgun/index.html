@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Thejasp, the raven</title>
+<meta name="description" content="Design concept: a portfolio for Thejasp. A raven keeps watch over a snowy village where every house is a server."><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#3459e0,#131c4f);--m1:light-dark(#5f7fee,#22307a);--m2:light-dark(#8ba4f7,#33448f);--snow:light-dark(#f4f7ff,#aebde8);--sh:light-dark(#cbd8fb,#8092c9);--bg:light-dark(#f4f7ff,#161e45);--ink:light-dark(#10142a,#eef2ff);--dim:light-dark(#475078,#b7c2ea);--k:#10142a;--ye:#ffcf3f;--re:#d8402f;--cob:light-dark(#3459e0,#243694)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Impact,sans-serif;font-weight:800;line-height:1.08;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(40px,7.4vw,104px)}h2{font-size:clamp(28px,4.2vw,50px)}h3{font-size:21px;font-weight:600}
+p{margin:0;max-width:58ch}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--re);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border:0;border-radius:99px;background:var(--k);color:#fff;font:600 16px/1.2 Outfit,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#2a3157}.btn.y{background:var(--ye);color:var(--k)}.btn.y:hover{background:#ffe07a}.btn[aria-pressed=true]{background:var(--re)}
+.row{display:flex;flex-wrap:wrap;gap:10px}.g{padding-inline:max(5vw,18px)}.in{max-width:1180px;margin-inline:auto;display:grid;gap:32px}.st{display:grid;gap:18px;justify-items:start}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(24px,5vw,72px);align-items:center}
+.hero{background:var(--sky);position:relative;overflow:hidden}
+#sc{display:block;width:100%;height:clamp(500px,50vw,820px)}
+.hero header{position:absolute;inset:0 0 auto;padding-top:clamp(18px,3vw,44px);color:#fff;pointer-events:none}.hero header a{pointer-events:auto}
+.hero header p{font-size:clamp(17px,1.6vw,21px);max-width:min(30ch,25vw);margin:12px 0 16px;font-weight:600}
+.hub{background:var(--snow);color:var(--k);padding-block:4px 30px}
+#ev{font-weight:600;margin:0 auto 14px;max-width:1180px;min-height:1.6em}
+#up{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;max-width:1180px;margin:auto}
+#up div{display:grid;gap:6px}#up b{display:flex;justify-content:space-between;font-size:16px}#up span{font-weight:400}
+#up i{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;height:28px}#up u{background:#2f9e5b;border-radius:2px}#up u.d{background:var(--re)}#up u.n{background:#b9c6ec}
+#up .btn{min-height:44px;font-size:15px;padding:6px 10px}
+.house{cursor:pointer}.house .w{fill:var(--ye)}.house.off .w{fill:#39406a}.house.off .sm{display:none}.house:hover .wl{filter:brightness(1.08)}
+section{padding-block:clamp(60px,8vw,112px)}
+.cob{background:var(--cob);color:#fff}.shot{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 0 0 6px var(--k)}
+.fx{display:flex;flex-wrap:wrap;gap:14px 44px;font-weight:600}.fx b{display:block;font:800 clamp(26px,3vw,38px)/1.1 Unbounded,Impact,sans-serif}
+.lcd{background:var(--k);color:#eef2ff;border-radius:18px;padding:20px;display:grid;gap:14px}
+#ch{width:100%;height:230px;display:block}.lg{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:600;font-size:16px}.lg b{font:800 30px/1.1 Unbounded,sans-serif;display:block}
+#why{min-height:3.3em;font-size:16px}
+.yel{background:var(--ye);color:var(--k)}
+.ls{display:grid}.ls a{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:4px 32px;padding:20px 0;border-top:2px solid var(--ink);text-decoration:none;align-items:baseline}.ls a:hover h3{text-decoration:underline;text-underline-offset:5px}.ls p{color:var(--dim)}
+.tk{font-size:19px;max-width:70ch}
+.end{background:var(--k);color:#fff}#mail{font:800 clamp(19px,5vw,62px)/1.1 Unbounded,Impact,sans-serif;letter-spacing:-.02em;text-decoration:none;color:var(--ye)}
+.lk{display:flex;flex-wrap:wrap;gap:4px 24px;font-weight:600}.lk a{min-height:44px;display:inline-flex;align-items:center}footer{font-size:15px;color:#b7c2ea}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}#sc{height:107.5vw;margin-top:176px}.hero header p{max-width:30ch}#up{grid-template-columns:minmax(0,1fr);gap:8px}#up div{grid-template-columns:96px minmax(0,1fr) 104px;align-items:center;gap:12px}#up b span{display:none}.ls a{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="hero"><svg id="sc" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A snowy village at dusk. Each of the five houses is a server, and a raven watches them from a tower."></svg>
+<header class="g"><h1>Thejasp</h1><p>Systems, networks and C#. I build small tools that keep an eye on things.</p><div class="row"><a class="btn y" href="#contact">Contact</a><a class="btn" href="https://github.com/brhnshn">GitHub</a></div></header>
+<div class="hub g"><p id="ev" aria-live="polite"></p><div id="up"></div></div></div>
+
+<section class="cob g"><div class="in"><div class="two"><div class="st"><h2>Corvus is the raven</h2><p>A self-hosted panel for homelabs and VPS fleets. It watches host resources, containers and uptime in one place, and keeps its data in a single SQLite file.</p><p>Remote machines connect outward to the hub, so none of them needs an open port.</p><div class="row"><a class="btn y" href="https://demo.usecorvus.me">Open the live demo</a><a class="btn" href="https://github.com/brhnshn/corvus">Code</a></div></div>
+<div class="fx"><span><b>&lt;10 MB</b>RAM for the remote agent</span><span><b>~45 MB</b>container image</span><span><b>0</b>open ports on a watched server</span><span><b>.NET 10</b>compiled ahead of time</span></div></div>
+<img class="shot" src="a/corvus.jpg" alt="The Corvus dashboard with CPU, RAM, disk and container status for a server named Atlas" loading="lazy" width="1300" height="860"></div></section>
+
+<section class="g"><div class="in two"><div class="st"><h2>A battery that seems to charge itself</h2><p>Stop typing on a wireless keyboard and its battery reading climbs a few percent. Nothing was charged. The lithium cell’s voltage just recovered once the load was gone.</p><p>AulaTray, my battery monitor for AULA keyboards, doesn’t fall for it. A small rise has to hold for five readings before it counts.</p><div class="row"><button class="btn y" id="b-ty" aria-pressed="false">Start typing</button><button class="btn" id="b-ch" aria-pressed="false">Plug in the charger</button><a class="btn" href="https://github.com/brhnshn/AulaTray">Code</a></div></div>
+<div class="lcd"><div class="lg"><span style="color:#8ba4f7"><b id="v-r"></b>keyboard reports</span><span style="color:#ffcf3f"><b id="v-f"></b>AulaTray shows</span></div><svg id="ch" role="img" aria-label="Chart of the reported battery level and the filtered level"></svg><p id="why" aria-live="polite"></p><p style="font-size:14px;color:#b7c2ea">Simulated battery, sped up. The filter follows the rules in AulaTray’s source.</p></div></div></section>
+
+<section class="yel g"><div class="in two"><img class="shot" src="a/koy.jpg" alt="Koy on a Windows desktop, with an open music notch and a dock" loading="lazy" width="1400" height="886"><div class="st"><h2>Koy, a notch and dock for Windows</h2><p>An open-source desktop layer with no browser engine inside. I’m its main developer and build it together with <a href="https://daxer.dev">Daxer</a>.</p><div class="fx"><span><b>772</b>commits</span><span><b>112</b>merged pull requests</span></div><p style="font-weight:600">C#, .NET 10, WPF</p><a class="btn" href="https://github.com/koyhq/koy">Koy on GitHub</a></div></div></section>
+
+<section class="g"><div class="in"><h2>Tracks in the snow</h2><div class="ls">
+<a href="https://github.com/brhnshn/QRMenu"><h3>QR Menü</h3><p>Live ordering for restaurants, with separate screens for guests, waiters, the kitchen and the till. .NET 8, SignalR, PostgreSQL.</p></a>
+<a href="https://github.com/brhnshn/ApiHub"><h3>ApiHub</h3><p>A control panel for a single Linux server: containers, domains, certificates, databases, mail and backups. ASP.NET Core and Blazor.</p></a>
+<a href="https://github.com/brhnshn/agy-context-studio"><h3>agy-context-studio</h3><p>Shows how full an AI assistant’s context window is, without spending tokens to find out. TypeScript.</p></a>
+<a href="https://bitevren.com.tr/"><h3>Bit Evren</h3><p>Interactive science fiction and “what if” stories set in a 2D pixel cosmos.</p></a>
+<a href="https://github.com/homer-dashboard/homer/pull/1087"><h3>Homer</h3><p>Two merged contributions to the server homepage: smart cards for Beszel and Memos.</p></a></div>
+<p class="tk"><b>Works with</b> C#, TypeScript, Python, Kotlin, PostgreSQL, SQLite, Redis, React, Astro, Three.js, Docker, Linux and Bash.</p></div></section>
+
+<section class="end g" id="contact"><div class="in"><h2>Send a raven</h2><a id="mail" href="mailto:thejasp@thejasp.dev">thejasp@thejasp.dev</a><div class="row"><button class="btn y" id="b-copy">Copy address</button></div><nav class="lk" aria-label="Links"><a href="https://github.com/brhnshn">GitHub</a><a href="https://discord.com/users/672095379461898253">Discord</a><a href="https://steamcommunity.com/id/thejaspp">Steam</a><a href="https://thejasp.dev">thejasp.dev</a></nav>
+<footer>Design concept by <a href="https://daxer.dev">Daxer</a>, made from public information. The official site is <a href="https://thejasp.dev">thejasp.dev</a>.</footer></div></section>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,K='#10142a';
+// ---- köy
+const EV=[['web',418,610,122,112,'#d8402f'],['database',572,560,128,134,'#8c2f4d'],['mail',742,672,122,104,'#d8402f'],['backup',900,566,122,122,'#8c2f4d'],['game',1056,618,126,110,'#d8402f']];
+const pen=(x,y,w=24,h=30)=>`<rect class="w" x="${x}" y="${y}" width="${w}" height="${h}" stroke="${K}" stroke-width="4"/><path d="M${x+w/2} ${y}v${h}M${x} ${y+h/2}h${w}" stroke="${K}" stroke-width="3"/>`;
+const agac=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5 0h10v-22h-10z" fill="${K}"/><path d="M-38-18L0-86 38-18zM-30-54L0-112 30-54z" fill="#1d3a5c"/><path d="M-13-89L0-112 13-89 5-94-2-86zM-17-47l17-10 18 12 10 14-20-6-14 8-14-8-18 6z" fill="var(--snow)"/></g>`;
+const ev=([n,x,y,w,h,c])=>`<g class="house" id="h-${n}"><title>${n}: cut or restore power</title><path d="M${x+w-34} ${y-22}v-62h22v84z" fill="#5a2a35" stroke="${K}" stroke-width="4"/><g class="sm" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"><path d="M${x+w-23} ${y-98}q-14-14 0-28t0-28"/></g><path class="wl" d="M${x} ${y}h${w}v${h}h-${w}z" fill="#f0d9b5" stroke="${K}" stroke-width="5"/><path d="M${x+w*.72} ${y}h${w*.28-2}v${h}h-${w*.28-2}z" fill="#d6b98f"/><path d="M${x-20} ${y+6}L${x+w/2} ${y-66} ${x+w+20} ${y+6}z" fill="${c}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M${x-14} ${y-2}L${x+w/2} ${y-66} ${x+w+14} ${y-2}q-16-14-26-4t-28-8-26 2-30-4-26 8-20 6z" fill="var(--snow)"/>${pen(x+16,y+26)}${pen(x+w-42,y+26)}<text x="${x+w/2}" y="${y+h-14}" text-anchor="middle" font-family="Outfit" font-size="22" font-weight="700" fill="${K}">${n}</text></g>`;
+const kar=Array.from({length:70},(_,i)=>[(i*397)%1600,(i*211)%900,2+i%4,.35+(i%5)*.12]);
+$('sc').innerHTML=`<g fill="#fff" opacity=".8">${Array.from({length:26},(_,i)=>`<circle cx="${(i*613)%1600}" cy="${(i*149)%330}" r="${1.6+i%3}"/>`).join('')}</g><circle cx="1180" cy="170" r="70" fill="var(--ye)"/>
+<path d="M0 520L180 380 330 470 560 300 760 460 980 320 1200 450 1380 340 1600 470V900H0z" fill="var(--m1)"/><path d="M560 300l70 56-34-6-20 22-32-24-36 14zM980 320l64 38-34-2-22 20-30-22-30 10zM1380 340l60 36-34-2-24 18-32-20z" fill="#fff" opacity=".85"/>
+<path d="M0 640Q260 520 520 580T1000 560 1600 600V900H0z" fill="var(--m2)"/>
+<path d="M0 720Q240 620 480 660T900 640 1240 690 1600 650V900H0z" fill="var(--sh)"/>
+${agac(90,700,1.1)}${agac(190,690,.8)}${agac(300,690,1.2)}${agac(1290,700,1.2)}${agac(1400,690,.85)}${agac(1510,690,1.15)}
+<path d="M760 660V372h84v288z" fill="#6b7aa8" stroke="${K}" stroke-width="5"/><path d="M816 372h26v288h-26z" fill="#4d5a86"/><path d="M746 376L802 300 858 376z" fill="${K}"/><path d="M752 370L802 300 852 370q-14-10-24-2t-26-6-24 4-26 4z" fill="var(--snow)"/><circle cx="800" cy="424" r="24" fill="var(--ye)" stroke="${K}" stroke-width="5"/><path d="M800 424v-15M800 424l11 6" stroke="${K}" stroke-width="4"/><path d="M784 490h30v40h-30zM784 560h30v40h-30z" fill="${K}"/>
+${[1,3,0,4].map(i=>ev(EV[i])).join('')}<path d="M0 780C200 690 420 726 640 742S900 760 1060 738 1400 700 1600 770V900H0z" fill="var(--snow)"/>${ev(EV[2])}<path d="M0 840Q420 750 700 782T1120 770 1600 830V900H0z" fill="var(--snow)"/>${agac(360,822,1)}${agac(1236,816,1.05)}
+<g id="rv"><g id="tun"><path d="M-58-14L-32-32C-28-62-6-82 12-88 18-105 43-107 51-91L80-83 51-76C48-50 30-22 2-14L-20-11-54 3z" fill="#10121c"/><path d="M51-91L80-83 51-76q-5-8 0-15z" fill="#5b6385"/><path d="M-40-24C-30-52-4-60 12-58 10-36-8-20-34-18z" fill="#2b3150"/><circle cx="36" cy="-91" r="5" fill="#ffcf3f"/><path d="M-6-14v14M10-17v17M-12 0h14M4 0h14" stroke="#10121c" stroke-width="5"/></g><g id="ucu"><path id="k2" d="M-10-16C-34-60-30-96-6-122 4-94 24-60 20-14z" fill="#2b3150"/><path d="M-72-8L-32-16C-10-28 20-28 32-24 40-35 57-33 62-22L88-15 60-9C40 6-10 8-32 0L-74 10z" fill="#10121c"/><path d="M62-22L88-15 60-9z" fill="#5b6385"/><circle cx="50" cy="-22" r="4.5" fill="#ffcf3f"/><path id="k1" d="M-20-12C-52-58-50-104-24-134-10-100 20-62 14-10z" fill="#10121c"/></g></g>
+<g id="kr" fill="#fff">${kar.map(([x,y,r])=>`<circle r="${r}"/>`).join('')}</g>`;
+const mq=matchMedia('(max-width:820px)'),bak=()=>$('sc').setAttribute('viewBox',mq.matches?'400 40 800 860':'0 90 1600 810');mq.addEventListener('change',bak);bak();
+const D=Object.fromEntries(EV.map(([n,x,y,w])=>[n,{n,on:true,gor:true,h:Array(24).fill(0),t:{x:x+w/2-6,y:y-62}}])),L=Object.values(D);L[4].h[6]=L[4].h[7]=L[4].h[8]=1;
+const ANA={x:802,y:303},R={x:802,y:303,yon:1,uc:false,p:0};let hed=ANA,bas=null;
+$('up').innerHTML=L.map(d=>`<div><b>${d.n}<span id="p-${d.n}"></span></b><i id="i-${d.n}" aria-hidden="true"></i><button class="btn" id="b-${d.n}"></button></div>`).join('');
+const say=t=>$('ev').textContent=t;
+function gos(){for(const d of L){$('h-'+d.n).classList.toggle('off',!d.on);const b=$('b-'+d.n);b.textContent=d.on?'Cut power':'Restore';b.setAttribute('aria-label',(d.on?'Cut power to ':'Restore ')+d.n);b.setAttribute('aria-pressed',!d.on);$('i-'+d.n).innerHTML=d.h.map(v=>`<u class="${v?'d':''}"></u>`).join('');$('p-'+d.n).textContent=Math.round(100*d.h.filter(v=>!v).length/24)+'%'}}
+function gece(n){D[n].on=!D[n].on;gos()}
+$('up').onclick=e=>{const b=e.target.closest('button');if(b)gece(b.id.slice(2))};$('sc').onclick=e=>{const h=e.target.closest('.house');if(h)gece(h.id.slice(2))};
+function kontrol(){let m='';for(const d of L){d.h.push(d.on?0:1);d.h.shift();if(d.on!=d.gor){d.gor=d.on;m=d.on?`${d.n} is back up.`:`${d.n} stopped answering. The raven is on its way.`}}
+ if(m)say(m);const dn=L.filter(d=>!d.gor);hed=dn.length?(dn.some(d=>d.t===hed)?hed:dn[0].t):ANA;gos()}
+say('All five houses are answering. Click one to cut its power.');gos();setInterval(kontrol,1200);
+let once=0;function kare(t){const dt=Math.min(.05,(t-once)/1000||0);once=t;const dx=hed.x-R.x,dy=hed.y-R.y,u=Math.hypot(dx,dy);
+ if(u>3){if(!R.uc){R.uc=true;bas={x:R.x,y:R.y,h:hed,p:0,u}}if(bas.h!==hed)bas={x:R.x,y:R.y,h:hed,p:0,u};bas.p=calm?1:Math.min(1,bas.p+dt*330/Math.max(160,bas.u));const e=bas.p*bas.p*(3-2*bas.p),y=Math.sin(Math.PI*e)*-Math.min(110,bas.u*.35);R.x=bas.x+(hed.x-bas.x)*e;R.y=bas.y+(hed.y-bas.y)*e+y;if(Math.abs(hed.x-bas.x)>2)R.yon=Math.sign(hed.x-bas.x);if(bas.p>=1){R.x=hed.x;R.y=hed.y}}
+ else if(R.uc){R.uc=false;const d=L.find(d=>d.t===hed);if(d&&!d.gor)say(`${d.n} is down. Restore it and the raven moves on.`);else if(hed===ANA)say('All five houses are answering again.')}
+ const kan=Math.sin(t/75),bob=R.uc||calm?0:Math.sin(t/700)*1.5;$('rv').setAttribute('transform',`translate(${R.x} ${R.y+bob}) scale(${R.yon} 1)`);$('tun').style.display=R.uc?'none':'';$('ucu').style.display=R.uc?'':'none';$('k1').setAttribute('transform',`translate(0 -12) scale(1 ${kan}) translate(0 12)`);$('k2').setAttribute('transform',`translate(0 -14) scale(1 ${kan*.9}) translate(0 14)`);
+ const s=calm?0:t/1000,c=$('kr').children;for(let i=0;i<kar.length;i++){const [x,y,r,v]=kar[i];c[i].setAttribute('cx',(x+Math.sin(s*v+i)*22+1600)%1600);c[i].setAttribute('cy',(y+s*v*70)%900)}
+ requestAnimationFrame(kare)}requestAnimationFrame(kare);
+// ---- AulaTray filtresi: BatteryFilter.cs ile aynı kurallar
+const F={son:84,say:0,bek:0};let dol=84,sag=0,yaz=false,sarj=false,dz=[],neden='';
+function filtre(h){const s0=F.son;if(sarj){F.son=h;F.say=F.bek=0;return'Charging: the new level is accepted right away.'}
+ if(h<=F.son){F.son=h;F.say=F.bek=0;return h<s0?'A drop is always accepted.':'Steady.'}
+ if(h-F.son>=8){F.son=h;F.say=F.bek=0;return'A jump of 8% or more counts as a real charge.'}
+ if(F.bek==h)F.say++;else{F.bek=h;F.say=1}
+ if(F.say>=5){F.son=h;F.say=F.bek=0;return'The higher level held for five readings, so it counts.'}
+ return `The reading rose ${h-F.son}%. Ignored for now, ${F.say} of 5 steady readings.`}
+function olc(){dol=Math.max(8,Math.min(100,dol+(sarj?1.1:yaz?-.16:-.03)));sag+=((yaz?6:0)-sag)*(yaz?.35:.22);const h=Math.max(1,Math.round(dol-sag));neden=filtre(h);dz.push([h,F.son]);if(dz.length>60)dz.shift()}
+for(let i=0;i<46;i++){yaz=i>8&&i<20||i>32&&i<41;olc()}yaz=false;
+function cizc(){const s=$('ch'),W=s.clientWidth,H=230,l=34,ys=dz.flat(),a=Math.max(0,Math.min(...ys)-3),b=Math.min(100,Math.max(...ys)+3),X=i=>l+(W-l-8)*i/59,Y=v=>H-12-(H-24)*(v-a)/(b-a),yol=k=>dz.map((d,i)=>(i?`H${X(i)}V${Y(d[k])}`:`M${X(0)} ${Y(d[k])}`)).join('');
+ const t=[a,(a+b)/2,b].map(Math.round);s.innerHTML=t.map(v=>`<path d="M${l} ${Y(v)}H${W}" stroke="#2b3364"/><text x="0" y="${Y(v)+5}" fill="#b7c2ea" font-size="14" font-family="Outfit">${v}</text>`).join('')+`<path d="${yol(0)}" fill="none" stroke="#8ba4f7" stroke-width="3"/><path d="${yol(1)}" fill="none" stroke="#ffcf3f" stroke-width="5"/>`;const e=dz[dz.length-1];$('v-r').textContent=e[0]+'%';$('v-f').textContent=e[1]+'%';if($('why').textContent!=neden)$('why').textContent=neden}
+const ro=new ResizeObserver(cizc);ro.observe($('ch'));
+let gorun=false;const io=new IntersectionObserver(e=>gorun=e[0].isIntersecting);io.observe($('ch'));setInterval(()=>{if(gorun){olc();cizc()}},600);
+$('b-ty').onclick=e=>{yaz=!yaz;e.currentTarget.setAttribute('aria-pressed',yaz);e.currentTarget.textContent=yaz?'Stop typing':'Start typing'};
+$('b-ch').onclick=e=>{sarj=!sarj;e.currentTarget.setAttribute('aria-pressed',sarj);e.currentTarget.textContent=sarj?'Unplug the charger':'Plug in the charger'};
+$('b-copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('thejasp@thejasp.dev');b.textContent='Copied'}catch{b.textContent='Select it above'}setTimeout(()=>b.textContent='Copy address',2000)};
+}
+</script></body></html>

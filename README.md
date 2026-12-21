@@ -1,0 +1,34 @@
+# model-tryouts
+
+When a new AI model comes out, I hand it the same kind of work and keep whatever it makes. One folder per model, one folder per try.
+
+[Türkçe](README.tr.md)
+
+## Claude Opus 5.6
+
+| | |
+|---|---|
+| [![A red cable leaving an illustrated valley of old computers](claude-opus-5.6/portfolyo-vadi/onizleme.jpg)](claude-opus-5.6/portfolyo-vadi) | **[portfolyo-vadi](claude-opus-5.6/portfolyo-vadi)**<br>An alternative portfolio for me. A red cable runs down the page and my mascot walks along it. |
+| [![A harbour crane loading containers onto a ship](claude-opus-5.6/vu4ll-liman/onizleme.jpg)](claude-opus-5.6/vu4ll-liman) | **[vu4ll-liman](claude-opus-5.6/vu4ll-liman)**<br>A concept for [Vu4ll](https://github.com/Vu4ll). The harbour crane works like the file lock in Project Manager. |
+| [![A raven on a clock tower above a snowy village](claude-opus-5.6/thejasp-kuzgun/onizleme.jpg)](claude-opus-5.6/thejasp-kuzgun) | **[thejasp-kuzgun](claude-opus-5.6/thejasp-kuzgun)**<br>A concept for [Thejasp](https://github.com/brhnshn). Every house is a server, and a raven checks on them. |
+| [![A platform game whose ground is made of code](claude-opus-5.6/imlec-oyunu/onizleme.jpg)](claude-opus-5.6/imlec-oyunu) | **[imlec-oyunu](claude-opus-5.6/imlec-oyunu)**<br>A six-level puzzle platformer, in Turkish. The ground is code, and swapping one character changes the physics. |
+
+## Run it
+
+There is no build step. Clone the repo and open any `index.html` in a browser.
+
+## Add another model
+
+Put the result in `<model>/<try>/` with an `index.html` and a preview image, then add it to the list above.
+
+## Credits and licence
+
+The code is [MIT](LICENSE). These files belong to their own projects and keep their own licences:
+
+- `koy.jpg`, `koy-desktop.jpg`, `koy-music.mp4`: [Koy](https://github.com/koyhq/koy), GPL-3.0
+- `corvus.jpg`: [Corvus](https://github.com/brhnshn/corvus), MIT
+- `home.jpg`: [Monedsa](https://github.com/Vu4ll/monedsa), GPL-3.0
+
+The battery filter in `thejasp-kuzgun` follows the rules in [AulaTray](https://github.com/brhnshn/AulaTray), MIT. The valley illustration and the İmleç mascot are part of my own branding and aren't covered by the MIT licence.
+
+The Vu4ll and Thejasp pages are design concepts made from public information. Their real sites are [vu4ll.nl](https://vu4ll.nl) and [thejasp.dev](https://thejasp.dev).

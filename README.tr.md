@@ -1,0 +1,22 @@
+# model-tryouts
+
+Yeni bir yapay zekâ modeli çıkınca ona aynı tür işleri verip çıkanı burada saklıyorum. Her modelin bir klasörü, her denemenin kendi alt klasörü var.
+
+[English](README.md)
+
+## Claude Opus 5.6
+
+- **[portfolyo-vadi](claude-opus-5.6/portfolyo-vadi):** Benim için alternatif portfolyo. Sayfa boyunca kırmızı bir kablo iniyor, maskotum üstünde yürüyor.
+- **[vu4ll-liman](claude-opus-5.6/vu4ll-liman):** [Vu4ll](https://github.com/Vu4ll) için konsept. Limandaki vinç, Project Manager'daki dosya kilidi gibi çalışıyor.
+- **[thejasp-kuzgun](claude-opus-5.6/thejasp-kuzgun):** [Thejasp](https://github.com/brhnshn) için konsept. Her ev bir sunucu, kuzgun da nöbetçi.
+- **[imlec-oyunu](claude-opus-5.6/imlec-oyunu):** Altı bölümlük bulmaca platform oyunu. Zemin koddan yapılmış, tek karakteri değiştirince fizik değişiyor.
+
+## Çalıştırma
+
+Derleme yok. Repoyu indirip istediğin `index.html` dosyasını tarayıcıda aç.
+
+## Başka model eklemek
+
+Sonucu `<model>/<deneme>/` altına önizleme görseliyle koy, listeye ekle.
+
+Lisans ve kaynaklar için [README.md](README.md#credits-and-licence) dosyasına bak.
