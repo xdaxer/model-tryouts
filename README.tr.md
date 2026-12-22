@@ -12,6 +12,7 @@ Yeni bir yapay zekâ modeli çıkınca ona aynı tür işleri verip çıkanı bu
 - **[imlec-oyunu](claude-opus-5.6/imlec-oyunu):** Altı bölümlük bulmaca platform oyunu. Zemin koddan yapılmış, tek karakteri değiştirince fizik değişiyor.
 - **[peribacasi](claude-opus-5.6/peribacasi):** Kapadokya'da birinci şahıs dağ bisikleti, Three.js ile. Boşlukları atla, boncukları topla, takla at.
 - **[uzay-gemisi](claude-opus-5.6/uzay-gemisi):** Three.js ile uzay gemisi simülasyonu. Dünya yörüngesinden Ay'a gerçek yörünge mekaniğiyle uç ve in.
+- **[drone](claude-opus-5.6/drone):** Three.js ile İstanbul Boğazı'nda drone gezisi. Gerçek harita verisiyle kuruldu, 16 simge yapının fotoğrafını çek.
 
 ## Çalıştırma
 

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Boğaz’da drone</title>
+<meta name="description" content="İstanbul Boğazı’nda drone ile gezi oyunu. Three.js ve gerçek harita verisi.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Yeseva+One&display=swap">
+<style>
+:root{color-scheme:light;--krem:#fff4dd;--deniz:#0c3841;--vapur:#f3a41f;--al:#d8232a;--ink:#10272d}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;overflow:hidden;background:#b8694a;color:var(--ink);font:500 17px/1.4 "Alegreya Sans",system-ui,sans-serif;user-select:none;-webkit-user-select:none;font-variant-numeric:tabular-nums}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;opacity:0;transition:opacity 1.2s}.hazir canvas#c{opacity:1}
+button{font:inherit;font-weight:700;color:var(--ink);background:var(--krem);border:0;border-radius:9px;min-height:44px;padding:6px 14px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#fff}button[aria-pressed=true]{background:var(--vapur)}:focus-visible{outline:3px solid var(--vapur);outline-offset:3px}canvas:focus-visible{outline:0}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:14px;padding:max(24px,5vh) max(6vw,20px);color:#fff;background:linear-gradient(75deg,#0a2a32e0 0,#0a2a3299 34%,#0a2a3200 62%)}.uc #menu{display:none}
+h1{font:400 clamp(46px,8.4vw,104px)/.96 "Yeseva One",Georgia,serif;margin:0;max-width:8em}
+#menu p{margin:0;max-width:40ch;font-size:clamp(17px,1.6vw,20px)}#menu small{font-size:14px;opacity:.85;max-width:60ch}#menu small a{color:inherit}
+#basla{font-size:22px;font-weight:800;padding:14px 38px;background:var(--vapur);color:#1b1204}#basla:hover{background:#ffbd45}
+#yuk1{width:min(340px,80vw)}#yuk1 i{display:block;height:8px;border-radius:4px;background:#ffffff40;overflow:hidden}#dol{display:block;height:100%;width:0;background:var(--vapur);transition:width .3s}#ydi{display:block;margin-top:6px}
+#hud{position:fixed;inset:0;pointer-events:none;display:none}.uc #hud{display:block}#hud button{pointer-events:auto}
+#ust{position:absolute;right:14px;top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:min(900px,calc(100vw - 28px))}#ust div{display:flex;border-radius:9px;overflow:hidden}#ust div button{border-radius:0}
+#sol{position:absolute;left:16px;bottom:16px;display:flex;align-items:flex-end;gap:14px;color:#fff;text-shadow:0 1px 6px #0008}#har{width:176px;height:176px;border-radius:50%;border:4px solid var(--krem);box-shadow:0 6px 22px #0005;background:#0f5560}
+#sol dl{margin:0 0 6px;display:grid;gap:2px}#sol dt{font-size:14px}#sol dd{margin:0 0 4px;font:800 30px/1 "Alegreya Sans",sans-serif}#sol dd small{font-size:15px;font-weight:700}
+#bil{position:absolute;left:50%;bottom:34px;transform:translate(-50%,20px);width:max-content;max-width:min(520px,calc(100vw - 32px));background:var(--krem);border-radius:12px;padding:12px 20px 13px;opacity:0;transition:.35s;box-shadow:0 8px 30px #0004;text-align:center}#bil.ac{opacity:1;transform:translate(-50%,0)}#bila{display:block;font:400 22px/1.2 "Yeseva One",Georgia,serif}#bilb:empty{display:none}#bilb{display:block;margin-top:3px}
+#sag{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:12px;color:#fff;text-shadow:0 1px 6px #0008;font-weight:700}#bfoto{width:78px;height:78px;border-radius:50%;padding:0;border:5px solid #fff;background:var(--al);color:#fff;font-size:16px}#bfoto:hover{background:#ef3a40}
+#kad{position:absolute;left:50%;top:50%;width:min(64vw,900px);height:min(58vh,560px);transform:translate(-50%,-50%) scale(1.05);opacity:0;transition:.25s;--k:3px solid #fff;background:linear-gradient(#fff,#fff) 0 0/34px 3px,linear-gradient(#fff,#fff) 0 0/3px 34px,linear-gradient(#fff,#fff) 100% 0/34px 3px,linear-gradient(#fff,#fff) 100% 0/3px 34px,linear-gradient(#fff,#fff) 0 100%/34px 3px,linear-gradient(#fff,#fff) 0 100%/3px 34px,linear-gradient(#fff,#fff) 100% 100%/34px 3px,linear-gradient(#fff,#fff) 100% 100%/3px 34px;background-repeat:no-repeat}#kad.ac{opacity:.9;transform:translate(-50%,-50%)}#kads{position:absolute;left:0;right:0;top:8px;text-align:center;color:#fff;font-weight:800;text-shadow:0 1px 5px #000a}
+#eti div{position:absolute;left:0;top:0;color:#fff;text-align:center;white-space:nowrap;font-size:15px;line-height:1.15;text-shadow:0 1px 4px #000b;padding-bottom:12px;background:linear-gradient(#fff,#fff) 50% 100%/2px 9px no-repeat}#eti b{display:block;font-weight:800}#eti span{font-size:13px}#eti .var b::after{content:" ✓"}
+#pan{position:fixed;inset:0;background:var(--deniz);color:var(--krem);overflow-y:auto;padding:22px max(4vw,16px) 40px}#pan header{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1240px;margin:0 auto 16px}#pan h2{font:400 clamp(28px,4vw,42px)/1.05 "Yeseva One",Georgia,serif;margin:0}#pan p{margin:4px 0 0}
+#kart{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,44vw),1fr));gap:14px;max-width:1240px;margin:auto}.yer{display:grid;gap:2px;text-align:left;padding:8px 8px 12px;align-content:start}.yer b,.yer small{padding:0 4px}.yer b{font-weight:800;line-height:1.2}.yer small{font-size:14px;color:#4c5f63}.res{aspect-ratio:16/10;border-radius:5px;background:#d9c9a4 center/cover;display:grid;place-items:center;font-size:14px;color:#6b5c38;margin-bottom:6px}
+#yar{position:absolute;right:14px;top:70px;background:var(--krem);border-radius:12px;padding:16px 20px;pointer-events:auto;box-shadow:0 8px 30px #0004;display:grid;grid-template-columns:auto auto;gap:7px 18px;font-size:16px;max-height:calc(100% - 90px);overflow:auto}#yar b{font-weight:800}#yark{grid-column:1/-1;background:var(--vapur)}
+#fls,#per{position:fixed;inset:0;pointer-events:none;opacity:0;background:#fff}#fls.ac{animation:f .45s}@keyframes f{from{opacity:.85}}#per{background:var(--deniz);transition:opacity .24s}#per.ac{opacity:1}
+.cub{display:none;position:absolute;bottom:20px;width:128px;height:128px;border-radius:50%;background:#0c384166;border:3px solid #fff9;pointer-events:auto;touch-action:none}.cub i{position:absolute;inset:32px;border-radius:50%;background:var(--krem)}#csol{left:18px}#csag{right:18px}
+.dokun .cub{display:block}.dokun #sol{left:14px;top:14px;bottom:auto;align-items:flex-start}.dokun #har{width:104px;height:104px}.dokun #sol dd{font-size:22px}.dokun #sag{right:18px;bottom:164px}.dokun #bfoto{width:66px;height:66px;font-size:14px}.dokun #byar,.dokun .tus{display:none}.dokun #bil{bottom:auto;top:130px}
+@media(max-width:760px){#ust{gap:6px}#ust button{padding:4px 10px;font-size:15px}.dokun #ust{max-width:calc(100vw - 210px)}#menu{background:linear-gradient(0deg,#0a2a32f0 0,#0a2a32b0 45%,#0a2a3200 78%)}#har{width:128px;height:128px}#sol dd{font-size:24px}#bil{bottom:170px}#say{display:none}}
+@media(max-width:760px) and (min-height:600px){.dokun #sol{top:14px}.dokun #ust{max-width:calc(100vw - 200px)}.dokun #bil{top:250px}}
+@media(max-width:760px) and (orientation:portrait){.dokun #sol dl{display:none}.dokun #ust{max-width:calc(100vw - 146px)}#ust div{display:grid;grid-template-columns:1fr 1fr;gap:1px}}
+@media(prefers-reduced-motion:reduce){#fls.ac{animation:none}#bil,#kad{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js"}}</script>
+</head><body>
+<canvas id="c" tabindex="0" aria-label="Oyun alanı, İstanbul Boğazı"></canvas>
+<div id="hud"><div id="kad"><span id="kads"></span></div><div id="eti"></div>
+<div id="ust"><div role="group" aria-label="Günün saati"><button data-s="sabah" aria-pressed="false">Sabah</button><button data-s="gunduz" aria-pressed="false">Gündüz</button><button data-s="gunbatimi" aria-pressed="true">Gün batımı</button><button data-s="gece" aria-pressed="false">Gece</button></div><button id="byer">Yerler</button><button id="btur">Çevresinde dön</button><button id="bkam">Takip</button><button id="bses">Ses açık</button><button id="byar">Tuşlar</button></div>
+<div id="yar" hidden><b>W A S D</b><span>hareket</span><b>Fare / oklar</b><span>bakış ve dönüş</span><b>Boşluk, C</b><span>yüksel, alçal</span><b>Shift</b><span>hızlan</span><b>Q E</b><span>sola, sağa dön</span><b>F</b><span>fotoğraf çek</span><b>Tekerlek</b><span>yakınlaş</span><b>V</b><span>kamera değiştir</span><b>O</b><span>en yakın yapının çevresinde dön</span><b>M</b><span>yerler ve albüm</span><b>T</b><span>günün saati</span><b>N, G</b><span>ses, tam ekran</span><button id="yark">Tamam</button></div>
+<div id="sol"><canvas id="har" width="352" height="352" aria-label="Harita"></canvas><dl><dt>Yükseklik</dt><dd><span id="yuk">0</span> <small>m</small></dd><dt>Hız</dt><dd><span id="hiz">0</span> <small>km/sa</small></dd></dl></div>
+<div id="sag"><span id="say"></span><button id="bfoto">Çek</button></div><div id="csol" class="cub"><i></i></div><div id="csag" class="cub"><i></i></div>
+<div id="bil" role="status"><span id="bila"></span><span id="bilb"></span></div></div>
+<div id="menu"><h1>Boğaz’da drone</h1><p>Kız Kulesi’nden havalan. Üsküdar’ı, Tarihi Yarımada’yı, Galata’yı ve köprüyü gez, on altı yapının fotoğrafını çek.</p>
+<div id="yuk1"><i><span id="dol"></span></i><span id="ydi">Yükleniyor</span></div><button id="basla" hidden>Havalan</button><small>Kıyılar, yollar ve 45 bin bina izi gerçek harita verisi © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıcıları</a> (ODbL), arazi SRTM. Bina yüksekliklerinin çoğu ve izi çizilmemiş sokaklardaki evler tahmini.</small></div>
+<div id="pan" hidden><header><div><h2>Yerler ve albüm</h2><p>Birine dokun, drone oraya gitsin.</p></div><button id="kapat">Uçuşa dön</button></header><div id="kart"></div></div>
+<div id="fls"></div><div id="per"></div>
+<script src="veri.js"></script>
+<script type="module">
+const hata=m=>{document.getElementById('ydi').textContent=m};
+const yukle=f=>new Promise((o,r)=>{const s=document.createElement('script');s.src=f;s.async=false;s.onload=o;s.onerror=()=>r(new Error(f+' inmedi'));document.body.append(s)});
+try{window.THREE=await import('three');await Promise.all(['dunya.js','yapilar.js','deniz.js','hayat.js','oyun.js'].map(yukle));await B.basla()}
+catch(e){console.error(e);hata(/webgl/i.test(e.message)?'Bu tarayıcıda WebGL açılamadı. Donanım hızlandırmayı açıp yenile.':'Yüklenemedi: '+e.message)}
+</script></body></html>
