@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Venta 1 uzay uçuşu</title>
+<meta name="description" content="Tarayıcıda oynanan 3B uzay gemisi simülasyonu. Alçak Dünya yörüngesinden Ay’a gerçek kütleçekimiyle uçulur, yörünge haritasında manevra planlanır ve Ay’a inilir. Koyu uzay manzarası, altta açık gri kokpit paneli ve yapay ufuk küresi var. Yörünge mekaniği oyunu, Kerbal Space Program benzeri, Three.js spaceship simulator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--p:#cfd1cb;--p2:#e3e4df;--ink:#15171a;--mut:#4a4e50;--ln:#a5a8a2;--red:#d8391a;--w:#f4f2ec}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#050506;color:var(--ink);font:500 15px/1.35 "Barlow Semi Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+button{font:inherit;font-weight:600;color:inherit;background:var(--p2);border:1px solid var(--ln);border-bottom-width:3px;border-radius:5px;min-height:38px;padding:4px 10px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#f3f3ef}button:active{transform:translateY(1px);border-bottom-width:2px}button[aria-pressed=true]{background:var(--ink);color:var(--w);border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #1c6fd6;outline-offset:2px}
+.go{background:var(--red);border-color:#97220b;color:#fff}.go:hover{background:#e5492a}
+#view{position:relative;overflow:hidden;color:var(--w);touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+#lab{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#lab div{position:absolute;left:0;top:0;white-space:nowrap;font-size:14px;font-weight:600;text-shadow:0 0 5px #000,0 0 3px #000;will-change:transform}
+#lab i{position:absolute;width:10px;height:10px;margin:-5px;border:2px solid currentColor;border-radius:50%}#lab span{position:absolute;left:12px;top:-10px}
+#lab .gemi i{background:var(--w);border-radius:0;transform:rotate(45deg)}#lab .plan{color:#ff7a5c}#lab .plan span{top:-28px}#lab .cis i{display:none}#lab .cis span{left:-14px;top:12px}
+#gorev{position:absolute;left:18px;top:16px;pointer-events:none;text-shadow:0 0 6px #000}
+h1{font:700 32px/1 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 8px}
+#gorev ol{list-style:none;margin:0;padding:0;font-size:16px}#gorev li{opacity:.72;padding:1px 0}#gorev li.ok{text-decoration:line-through;opacity:.5}#gorev li.now{opacity:1;font-weight:700}
+#top{position:absolute;right:16px;top:14px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#top>div{display:flex;gap:4px;align-items:center}#top button,#sc{color:var(--w);background:rgba(20,21,23,.78);border-color:#5a5d5f}#top button:hover{background:#3a3d40}#top button[aria-pressed=true]{background:var(--w);color:var(--ink)}
+#saat{font-size:16px;font-weight:600;text-shadow:0 0 6px #000;text-align:right}
+#sc{font:inherit;font-weight:600;height:38px;border:1px solid #5a5d5f;border-radius:5px;padding:0 8px;max-width:190px}
+#msg{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);max-width:min(560px,92%);background:rgba(12,13,14,.82);padding:7px 14px;border-radius:5px;font-size:16px;font-weight:600;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}#msg.on{opacity:1}
+#son,#yar,#yuk{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:16px;background:rgba(5,5,6,.72);overflow:auto;cursor:default}
+#son[hidden],#yar[hidden],#yuk[hidden]{display:none}#son h2,#yar h2{font:700 42px/1.05 "Barlow Condensed","Arial Narrow",sans-serif;margin:0}#son p,#yar p{margin:0;font-size:17px;max-width:56ch}#son button,#yar button{color:#fff;padding:6px 18px}
+#yuk{background:#050506;font-size:18px}#yuk b{font:700 48px/1 "Barlow Condensed","Arial Narrow",sans-serif}#yuk div{width:240px;height:5px;background:#333}#yuk div i{display:block;height:100%;width:4%;background:var(--red)}
+#yar dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 16px;margin:0;text-align:left;font-size:16px}#yar dt{font-weight:700}#yar dd{margin:0}
+#pan{background:var(--p);border-top:3px solid #f0f1ec;display:grid;grid-template-columns:146px 196px minmax(200px,1fr) 212px minmax(270px,1.25fr);gap:0;padding:10px 12px;align-items:stretch}
+#pan section{padding:0 14px;border-left:1px solid var(--ln)}#pan section:first-child{border:0;padding-left:2px}
+#gaz{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px}
+#thr{writing-mode:vertical-lr;direction:rtl;width:44px;height:100%;min-height:150px;margin:0;accent-color:var(--red)}
+#gaz dl{display:flex;flex-direction:column;justify-content:space-between;margin:0}dt{font-size:14px;color:var(--mut)}dd{margin:0;font-weight:700;font-size:19px;line-height:1.1;white-space:nowrap}[hidden]{display:none!important}
+#nb{text-align:center}#nb canvas{position:relative;width:168px;height:168px;display:block;margin:-46px auto 0;border-radius:50%;border:7px solid var(--ink);background:#111;box-shadow:0 0 0 3px var(--p)}
+#hiz{font-weight:700;font-size:20px;margin-top:4px}#hiz small{font-weight:500;font-size:14px;color:var(--mut);display:block}
+#yor{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:4px 12px;margin:0;align-content:start;row-gap:12px}#yor .b{grid-column:1/-1;font-size:15px;font-weight:600}
+#hold{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}#hold button{min-height:34px;padding:2px 6px;font-size:14px}#hold button:first-child{grid-column:1/-1}
+#rota{display:flex;flex-direction:column;gap:6px}#rota .go{min-height:46px;font-size:18px}#ip{font-size:14px;color:var(--mut);min-height:2.7em}
+.r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.r [data-p=yeni],.r [data-p=sil]{grid-column:1/-1}.r button{font-size:14px;min-height:34px;padding:2px 6px}
+#man{display:grid;gap:3px}#man[hidden]{display:none}#man div{display:grid;grid-template-columns:52px 34px minmax(0,1fr) 34px;gap:4px;align-items:center;font-size:14px}#man div button{min-height:28px;padding:0}#man output{text-align:center;font-weight:700}
+#pad{display:none}
+@media(max-width:1080px){#pan{grid-template-columns:148px 184px minmax(0,1fr) minmax(0,1.3fr)}#pan section{padding:0 10px}#yon{grid-column:1/-1;border:0!important;order:9;padding-top:8px!important}#hold{grid-template-columns:repeat(9,minmax(0,1fr))}#hold button:first-child{grid-column:auto}}
+@media(max-width:760px){body{grid-template-rows:minmax(250px,1fr) auto}#pan{grid-template-columns:148px minmax(0,1fr);max-height:56vh;overflow-y:auto;overflow-x:hidden;row-gap:10px;padding:8px}#nb canvas{width:138px;height:138px;border-width:5px;margin-top:0}#thr{min-height:140px}#yo{grid-column:1/-1;border:0!important;order:3}#rota{grid-column:1/-1;border:0!important;order:2}#yor{grid-template-columns:repeat(3,minmax(0,1fr))}#hold{grid-template-columns:repeat(3,minmax(0,1fr))}#hold button{min-height:42px}h1{font-size:26px}#gorev{left:12px;top:10px}#gorev ol{font-size:14px}#top{right:10px;top:8px}#sc{max-width:150px}}
+@media(min-width:560px) and (max-width:760px){#pan{grid-template-columns:148px 170px minmax(0,1fr)}#yo{grid-column:auto;order:0;border-left:1px solid var(--ln)!important}#yor{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(pointer:coarse){#pad{position:absolute;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(3,44px);gap:3px}#pad button{min-height:44px;padding:0;color:var(--w);background:rgba(20,21,23,.7);border-color:#5a5d5f}#hold button,.r button,#man div button{min-height:44px}}
+</style></head><body>
+<main id="view"><canvas id="c"></canvas><div id="lab"></div>
+<div id="gorev"><h1>Venta 1</h1><ol></ol></div>
+<div id="top"><div><select id="sc" aria-label="Başlangıç noktası"><option value="">Yeni uçuş…</option><option value="leo">Dünya yörüngesi</option><option value="llo">Ay yörüngesi</option><option value="inis">Ay’a son yaklaşma</option></select><button id="help" aria-label="Yardım">?</button><button id="ses" aria-pressed="false">Ses</button></div>
+<div id="cams"><button data-c="dis">Dış</button><button data-c="burun">Burun</button><button data-c="harita">Harita</button></div>
+<div><button id="wm" aria-label="Zamanı yavaşlat">−</button><button id="w1" aria-label="Normal hıza dön">1×</button><button id="wp" aria-label="Zamanı hızlandır">+</button></div><div id="saat"></div></div>
+<div id="pad"><button data-r="0,-1,0" aria-label="Sola yat">⟲</button><button data-r="-1,0,0" aria-label="Burnu indir">↑</button><button data-r="0,1,0" aria-label="Sağa yat">⟳</button><button data-r="0,0,1" aria-label="Sola dön">←</button><button data-r="1,0,0" aria-label="Burnu kaldır">↓</button><button data-r="0,0,-1" aria-label="Sağa dön">→</button></div>
+<div id="msg" role="status"></div>
+<div id="son" hidden><h2></h2><p></p><button class="go">Yeniden başla</button></div>
+<div id="yar" hidden><h2>Kumandalar</h2><p>Kırmızı düğme her zaman sıradaki adımı önerir. İstersen her şeyi elle de yapabilirsin.</p><dl><dt>W S A D Q E</dt><dd>burnu indir, kaldır, sola, sağa, yatır</dd><dt>R / F</dt><dd>gazı artır, azalt</dd><dt>Z / X</dt><dd>tam gaz, gazı kes</dd><dt>, / .</dt><dd>zamanı yavaşlat, hızlandır</dd><dt>M / C</dt><dd>harita, kamera değiştir</dd><dt>P</dt><dd>duraklat</dd><dt>Sürükle, tekerlek</dt><dd>kamerayı çevir, yakınlaş</dd><dt>Haritada çift tık</dt><dd>Dünya ile Ay arasında geç</dd></dl><button class="go">Uçuşa dön</button></div>
+<div id="yuk"><b>Venta 1</b><span>Dünya hesaplanıyor</span><div><i></i></div></div>
+</main>
+<div id="pan">
+<section id="gaz"><input type="range" id="thr" min="0" max="100" value="0" aria-label="Gaz"><dl><div><dt>Gaz</dt><dd id="o-gaz"></dd></div><div><dt>Yakıt</dt><dd id="o-yak"></dd></div><div><dt>Kalan Δv</dt><dd id="o-dv"></dd></div><div><dt>İvme</dt><dd id="o-iv"></dd></div></dl></section>
+<section id="nb"><canvas width="300" height="300" aria-label="Yapay ufuk"></canvas><div id="hiz"></div></section>
+<section id="yo"><dl id="yor"></dl></section>
+<section id="yon"><div id="hold"></div></section>
+<section id="rota"><button class="go" id="oner"></button><div id="ip"></div><div id="man" hidden></div><div class="r" id="arac"><button data-p="ay">Ay’a geçiş</button><button data-p="duz">Rotayı düzelt</button><button data-p="pe">En alçakta dairele</button><button data-p="ap">En yüksekte dairele</button><button data-p="yeni">Elle manevra</button><button data-p="sil">Manevrayı sil</button></div></section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="sim.js"></script><script src="kiyi.js"></script><script src="gok.js"></script><script src="gemi.js"></script><script src="ana.js"></script>
+</body></html>
